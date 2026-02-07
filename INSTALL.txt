@@ -1,0 +1,29 @@
+=== КРАТКАЯ ИНСТРУКЦИЯ УСТАНОВКИ ===
+
+apt update && apt install python3 python3-pip python3-venv git -y
+
+mkdir -p /opt/forum-bot
+
+tar -xzf forum-bot-backup.tar.gz -C /opt/forum-bot --strip-components=1
+
+cd /opt/forum-bot
+
+nano .env # создайте файл с настройками (см. README.md)
+
+python3 -m venv venv
+
+source venv/bin/activate
+
+pip install -r requirements.txt
+
+Скопируйте forum-bot.service в /etc/systemd/system/
+
+systemctl daemon-reload
+
+systemctl enable forum-bot
+
+systemctl start forum-bot
+
+systemctl status forum-bot
+
+Подробная инструкция в README.md

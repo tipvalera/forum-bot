@@ -1,0 +1,17 @@
+[Unit]
+Description=Forum Moderator Bot
+After=network.target
+
+[Service]
+Type=simple
+User=botuser
+WorkingDirectory=/opt/forum-bot/bot
+Environment=PATH=/opt/forum-bot/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/opt/forum-bot/venv/bin/python /opt/forum-bot/bot/main.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
